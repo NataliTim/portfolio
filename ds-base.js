@@ -14,7 +14,7 @@
   document.head.appendChild(s);
 })();
 
-// Mobile: collapse fixed multi-column grids to one column when they don't fit.
+// Mobile: collapse fixed multi-column grids to one column when they don't fit. The menu collapses earlier (880px), where it stops fitting.
 (() => {
   if (window.__dsMobile) return; window.__dsMobile = 1;
   const N = 'nav[style*="nav-height"]';
@@ -26,6 +26,8 @@
     '[style*="grid-template-columns"] > [style*="order:2"],[style*="grid-template-columns"] > [style*="order: 2"]{order:0!important}' +
     '[style*="flex:1 1 420px"]{flex-basis:100%!important}' +
     '[style*="min-width:280px"]{min-width:0!important}' +
+  '}' +
+    '@media (max-width:880px){' +
     N + '{flex-wrap:wrap!important;height:auto!important;min-height:var(--nav-height);padding:10px 20px!important;gap:0 12px!important}' +
     N + ':not([data-open]) > *:not(:first-child):not(.ds-burger){display:none!important}' +
     N + ' > a:first-child{font-size:17px!important;line-height:44px}' +
@@ -38,6 +40,8 @@
     '.ds-burger:hover{background:var(--state-hover)}' +
     '.ds-burger:focus-visible{outline:none;box-shadow:var(--focus-ring)}' +
     '.ds-burger i{width:20px;height:20px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}' +
+  '}' +
+    '@media (max-width:760px){' +
     'img,video,iframe{max-width:100%}' +
     'body{overflow-x:hidden}' +
   '}';
@@ -56,7 +60,7 @@
     nav.appendChild(b);
   }); };
   addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll(N + '[data-open]').forEach(close); });
-  matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) document.querySelectorAll(N).forEach(close); });
+  matchMedia('(min-width:881px)').addEventListener('change', e => { if (e.matches) document.querySelectorAll(N).forEach(close); });
   new MutationObserver(enhance).observe(document.documentElement, { childList: true, subtree: true });
   enhance();
 })();
