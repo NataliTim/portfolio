@@ -75,6 +75,28 @@
   mark();
 })();
 
+// Links to a section on another page (index.html#work, resume.html#resume): the page is drawn after load,
+// so the browser finds no target and stays at the top. Wait for the section, go to it, and hold it while
+// fonts and images settle. Stops as soon as the visitor scrolls, taps or types.
+(() => {
+  if (window.__dsHashScroll) return; window.__dsHashScroll = 1;
+  const id = decodeURIComponent(location.hash.slice(1));
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!id || id === 'contact' || (nav && nav.type !== 'navigate')) return;
+  const input = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const giveUp = Date.now() + 15000;
+  let until = 0;
+  const stop = () => { clearInterval(timer); input.forEach(t => removeEventListener(t, stop)); };
+  const timer = setInterval(() => {
+    if (Date.now() > (until || giveUp)) return stop();
+    const el = document.querySelector('#dc-root #' + CSS.escape(id));
+    if (!el || !el.getBoundingClientRect().height) return;
+    if (!until) until = Date.now() + 2000;
+    el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, 100);
+  input.forEach(t => addEventListener(t, stop, { passive: true }));
+})();
+
 // Scroll reveal: blocks fade in with a 24px lift (DS motion spec). Inside each block: grid items and list items cascade,
 // hairlines draw from the left, framed images settle from 1.04 scale. All one-shot, 160–900ms, ease-out, no bounce.
 (() => {
