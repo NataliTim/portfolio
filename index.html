@@ -495,8 +495,50 @@
 <line x1="24" y1="92" x2="196" y2="92" stroke="var(--border)" stroke-width="1"></line>
 </svg>
 </sc-if>
-<sc-if value="{{ card.noArt }}" hint-placeholder-val="{{ true }}">
-<span style="position:relative;font-family:var(--font-mono);font-size:11px;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)">IMAGE</span>
+<sc-if value="{{ card.isPath }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 220 120" width="100%" height="100%" style="position:relative;display:block" role="img" aria-label="Three rising steps sketch, one for each era">
+<g stroke="var(--border)" stroke-width="1">
+<line x1="20" y1="100" x2="200" y2="100"></line>
+<line x1="76" y1="90" x2="76" y2="100"></line>
+<line x1="138" y1="70" x2="138" y2="100"></line>
+</g>
+<path d="M20 90 H76 V70 H138 V46 H200" fill="none" stroke="var(--accent-green)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"></path>
+<g fill="none" stroke="var(--accent-cyan)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+<rect x="34" y="62" width="28" height="20" rx="2"></rect>
+<line x1="34" y1="69" x2="62" y2="69"></line>
+<circle cx="95" cy="56" r="6"></circle>
+<circle cx="119" cy="56" r="6"></circle>
+<line x1="101" y1="56" x2="113" y2="56"></line>
+<rect x="158" y="15" width="10" height="10" rx="1"></rect>
+<rect x="172" y="15" width="10" height="10" rx="1"></rect>
+<rect x="158" y="28" width="10" height="10" rx="1"></rect>
+<rect x="172" y="28" width="10" height="10" rx="1"></rect>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{ card.isResume }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 220 120" width="100%" height="100%" style="position:relative;display:block" role="img" aria-label="Resume page and download sketch">
+<g stroke="var(--border)" stroke-width="1" stroke-linecap="round">
+<line x1="72" y1="54" x2="118" y2="54"></line>
+<line x1="72" y1="62" x2="118" y2="62"></line>
+<line x1="72" y1="70" x2="106" y2="70"></line>
+<line x1="72" y1="88" x2="118" y2="88"></line>
+<line x1="72" y1="96" x2="110" y2="96"></line>
+</g>
+<g fill="none" stroke="var(--accent-cyan)" stroke-width="1.25" stroke-linecap="round">
+<circle cx="78" cy="31" r="6"></circle>
+<line x1="91" y1="28" x2="118" y2="28"></line>
+<line x1="91" y1="35" x2="109" y2="35"></line>
+<line x1="72" y1="46" x2="90" y2="46"></line>
+<line x1="72" y1="80" x2="90" y2="80"></line>
+</g>
+<g fill="none" stroke="var(--accent-green)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+<rect x="62" y="16" width="66" height="88" rx="3"></rect>
+<line x1="160" y1="42" x2="160" y2="70"></line>
+<polyline points="152,62 160,70 168,62"></polyline>
+<path d="M146 74 v8 h28 v-8"></path>
+</g>
+</svg>
 </sc-if>
 </div>
 <span style="font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--accent-green)">{{ card.kind }}</span>
@@ -626,8 +668,8 @@ class Component extends DCLogic {
         { isSpeaking: true, kind: "Speaking", title: "Conference talks", text: "Spoke on Design Systems for the AI Driven Future - how a system gives AI-assisted work the context it needs to stay consistent and deterministic.", note: "Occasional", border: "var(--border)", noteTone: "var(--text-muted)" },
         { isBoard: true, kind: "Board", title: "DDRC", text: "Board member at the Developmental Disabilities Resource Centre (DDRC), contributing a design and technology perspective to governance and service decisions.", note: "2026 - present", border: "var(--border)", noteTone: "var(--text-muted)" },
         { isLeadership: true, kind: "Leadership", title: "Toastmasters International", text: "Former VP of Education for a Toastmasters club - planned the meeting and speech program, mentored members through their paths, and kept the schedule filled.", note: "2025 - 2026", border: "var(--border)", noteTone: "var(--text-muted)" },
-        { noArt: true, kind: "My path", title: "15 years, three eras", text: "Web Studio → ServiceTO → Quorum", note: "Read the story →", href: "resume.html#resume", border: "var(--accent-green)", noteTone: "var(--accent-green)" },
-        { noArt: true, kind: "Resume", title: "Want the short version?", text: "One PDF - roles, dates, skills.", note: "Download resume →", href: "assets/Nataliia-Tymofeieva-Resume.pdf", border: "var(--border)", noteTone: "var(--accent-green)" },
+        { isPath: true, kind: "My path", title: "15 years, three eras", text: "Web Studio → ServiceTO → Quorum", note: "Read the story →", href: "resume.html#resume", border: "var(--accent-green)", noteTone: "var(--accent-green)" },
+        { isResume: true, kind: "Resume", title: "Want the short version?", text: "One PDF - roles, dates, skills.", note: "Download resume →", href: "assets/Nataliia-Tymofeieva-Resume.pdf", border: "var(--border)", noteTone: "var(--accent-green)" },
       ].map(c => ({ ...c, noHref: !c.href })),
       footerHeadline: React.createElement(React.Fragment, null, "Let's talk about ", React.createElement("span", { style: { color: "var(--accent-green)" } }, "the system"), " you're building."),
       footerColumns: [
