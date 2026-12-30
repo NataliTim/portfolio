@@ -284,6 +284,37 @@
 <section style="max-width:var(--page-max);margin:0 auto;padding:var(--space-9) var(--gutter);border-top:1px solid var(--border)">
 <x-import component-from-global-scope="PortfolioDesignSystem_3bd050.SectionHeading" index="07" kicker="outcomes" title="What the process produces now." hint-size="100%,140px"></x-import>
 <div style="display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-6)"><x-import component-from-global-scope="PortfolioDesignSystem_3bd050.StatBlock" value="≈7 weeks" label="To production, for comparable projects that previously took over a year" hint-size="100%,90px"></x-import><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-primary)">Speed <span style="color:var(--accent-green)">↑</span></span></div></div>
+<div style="display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-7)">
+<div style="display:flex;flex-direction:column;gap:var(--space-2)">
+<div style="display:flex;align-items:baseline;gap:var(--space-3)"><span style="font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)">Before</span><span style="font-family:var(--font-display);font-weight:600;font-size:var(--text-h4);letter-spacing:-0.02em">Over a year</span></div>
+<div aria-hidden="true" style="width:100%;height:10px;border-radius:var(--radius-sm);background:color-mix(in srgb, var(--text-primary) 24%, transparent)"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:var(--space-2)">
+<div style="display:flex;align-items:baseline;gap:var(--space-3)"><span style="font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--accent-green)">After</span><span style="font-family:var(--font-display);font-weight:600;font-size:var(--text-h4);letter-spacing:-0.02em;color:var(--accent-green)">≈7 weeks</span></div>
+<div aria-hidden="true" style="width:13.5%;height:10px;border-radius:var(--radius-sm);background:var(--accent-green)"></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-4);margin-top:var(--space-6)">
+<sc-for list="{{ timeline }}" as="s" hint-placeholder-count="5">
+<div style="display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;overflow:hidden;background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-md)">
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-4)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;width:100%"><span style="font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);color:var(--text-muted)">{{ s.no }}</span><span style="padding:3px 8px;border:1px solid {{ s.tagBorder }};border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:{{ s.tagTone }}">{{ s.tag }}</span></div>
+<h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:var(--text-body-lg);line-height:1.2;letter-spacing:-0.02em;color:var(--text-primary)">{{ s.title }}</h3>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:var(--space-4);border-top:1px solid var(--border)">
+<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted)">Before</span>
+<span style="font-family:var(--font-display);font-weight:600;font-size:var(--text-body-lg);line-height:1.2;letter-spacing:-0.02em;color:var(--text-primary)">{{ s.was }}</span>
+<span style="font-size:var(--text-small);line-height:1.55;color:var(--text-secondary)">{{ s.wasText }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:var(--space-4);border-top:1px solid var(--accent-green);background:color-mix(in srgb, var(--accent-green) 7%, transparent)">
+<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-green)">After</span>
+<span style="font-family:var(--font-display);font-weight:600;font-size:var(--text-body-lg);line-height:1.2;letter-spacing:-0.02em;color:var(--accent-green)">{{ s.now }}</span>
+<span style="font-size:var(--text-small);line-height:1.55;color:var(--text-primary)">{{ s.nowText }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin:var(--space-4) 0 var(--space-7);max-width:var(--measure);font-size:var(--text-small);line-height:1.6;color:var(--text-muted)">Approximate durations for comparable projects. The earlier engineering time includes backlog. Bars are to scale, seven weeks against twelve months.</p>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);margin-top:var(--space-6)">
 <div style="display:flex;flex-direction:column;gap:var(--space-3);padding-top:var(--space-4);border-top:1px solid var(--accent-green)">
 <span style="font-family:var(--font-display);font-weight:600;font-size:var(--text-h4);letter-spacing:-0.02em">Decisions land faster</span>
@@ -379,6 +410,26 @@ class Component extends DCLogic {
         { label: "resume", href: "resume.html" },
       ],
       navCta: { label: "contact", href: "#contact" },
+      timeline: [
+        { title: "Requirements & technical discovery", ai: false,
+          was: "2 weeks", wasText: "Customer needs and technical limits investigated through stakeholder discussions and Engineering consultation.",
+          now: "2 weeks", nowText: "Customer discovery stays essential. AI-assisted code analysis keeps Engineering discussions more focused." },
+        { title: "Design & prototyping", ai: true,
+          was: "≈2 months", wasText: "Concepts explored, then detailed interfaces recreated by hand in Figma.",
+          now: "1 week", nowText: "AI-assisted prototypes explore more options, on shared design and accessibility standards." },
+        { title: "Customer validation", ai: false,
+          was: "1–2 months", wasText: "Customer reviews, followed by more design iterations and updated prototypes.",
+          now: "1 week", nowText: "Interactive alternatives shown and refined faster. The conversations stay human-led." },
+        { title: "UI handoff", ai: true,
+          was: "1 week", wasText: "Written requirements, Figma designs and assets that still needed interpretation in code.",
+          now: "1 week", nowText: "Implementation-aligned HTML/UI, informed by existing components and CSS." },
+        { title: "Engineering development & integration", ai: true,
+          was: "12+ months, including backlog", wasText: "Competing priorities, limited capacity, UI reconstruction, implementation and testing.",
+          now: "2 weeks", nowText: "Engineers review and adapt the prepared UI, then focus on logic, integration and testing." },
+      ].map((s, i) => ({ ...s, no: "0" + (i + 1),
+        tag: s.ai ? "AI: high impact" : "AI: support",
+        tagTone: s.ai ? "var(--accent-green)" : "var(--text-muted)",
+        tagBorder: s.ai ? "var(--accent-green)" : "var(--border)" })),
       footerHeadline: React.createElement(React.Fragment, null, "Let's talk about ", React.createElement("span", { style: { color: "var(--accent-green)" } }, "the system"), " you're building."),
       footerColumns: [
         { title: "sections", links: [{ label: "how it connects", href: "index.html#connect" }, { label: "work streams", href: "index.html#work" }, { label: "book", href: "book.html" }, { label: "beyond", href: "index.html#more" }, { label: "resume", href: "resume.html" }] },
