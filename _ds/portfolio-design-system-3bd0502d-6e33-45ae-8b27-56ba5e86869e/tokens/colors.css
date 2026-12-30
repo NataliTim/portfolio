@@ -8,6 +8,7 @@
   --ink-600: #262d2e;
   --ink-500: #394243;
   --ink-400: #5b6665;
+  --ink-350: #7a8685;
   --ink-300: #8b9695;
   --ink-200: #b9c2c0;
   --ink-100: #dde3e0;
@@ -36,7 +37,7 @@
 
   --text-primary: var(--ink-050);
   --text-secondary: var(--ink-300);
-  --text-muted: var(--ink-400);
+  --text-muted: var(--ink-350);
   --text-inverse: var(--ink-1000);
   --text-accent: var(--acid-500);
   --text-link: var(--cyan-500);
