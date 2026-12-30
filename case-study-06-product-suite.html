@@ -76,7 +76,7 @@
 </div>
 </sc-for>
 </div>
-<p style="margin:0;max-width:var(--measure-tight);font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)">Stated as the initiative's motivations, not as findings from a completed audit.</p>
+<p style="margin:0;max-width:var(--measure-tight);font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)">The motivations behind the initiative.</p>
 </div>
 <figure style="margin:0">
 <div style="position:relative;overflow:hidden;background:var(--surface-inset);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-5)">
@@ -190,7 +190,7 @@
 </sc-for>
 </div>
 </div>
-<figcaption style="margin-top:var(--space-3);font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)">Proposed process. Improvements return to the playbook at the final step. Contributing functions are indicative; named ownership requires confirmation.</figcaption>
+<figcaption style="margin-top:var(--space-3);font-family:var(--font-mono);font-size:var(--text-mono-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)">Proposed process. Improvements return to the playbook at the final step.</figcaption>
 </figure>
 <div class="cs-split" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-7);margin-top:var(--space-8);align-items:start">
 <div style="display:flex;flex-direction:column;gap:var(--space-4)">
@@ -452,8 +452,8 @@ class Component extends DCLogic {
       ],
       status: [
         { label: "scope", text: "The initiative covers 13 core products. Scope is not the same as adoption: each product's use of each pattern is tracked separately." },
-        { label: "artefacts", text: "A consolidated rulebook, a workflow pattern, a review checklist and an exception record are the artefacts this page is built to show once cleared for publication." },
-        { label: "ai layer", text: "Described as proposed. Context, agent skills, MCP access and validation move to delivered framing only with supporting evidence." },
+        { label: "artefacts", text: "A consolidated rulebook, a workflow pattern, a review checklist and an exception record. The originals are internal and not shown here." },
+        { label: "ai layer", text: "Proposed as the next layer: structured context, agent skills, MCP access and validation." },
       ],
       footerHeadline: React.createElement(React.Fragment, null, "Let's talk about ", React.createElement("span", { style: { color: "var(--accent-green)" } }, "the system"), " you're building."),
       footerColumns: [
